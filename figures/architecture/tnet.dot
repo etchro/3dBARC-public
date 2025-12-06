@@ -1,0 +1,35 @@
+digraph TNet {
+    graph [
+        rankdir=LR,
+        splines=true,
+        nodesep=0.40,
+        ranksep=0.35
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Helvetica",
+        fontsize=11,
+        penwidth=2,
+        width=2.6,
+        height=0.6
+    ];
+
+    In      [label="Input", fillcolor="#D8EFFF"];
+
+    MLP1    [label="Feature MLP\n(3×Linear+LN+ReLU)", fillcolor="#E8D8F6"];
+
+    Pool    [label="Global MaxPool", fillcolor="#FFF8D9"];
+
+    MLP2    [label="MLP\n(Linear+LN+ReLU)", fillcolor="#E8D8F6"];
+
+    FC      [label="Linear (k×k)", fillcolor="#E8D8F6"];
+    AddI    [label="Add Identity", fillcolor="#FFF3E5"];
+
+    Out     [label="Transform k×k", fillcolor="#FFF3E5"];
+
+    In -> MLP1 -> Pool -> MLP2 -> FC -> AddI -> Out;
+    { rank=same In MLP1 Pool }
+    { rank=same MLP2 FC AddI Out }
+}

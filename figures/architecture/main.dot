@@ -1,0 +1,36 @@
+digraph Model {
+    graph [
+        rankdir=LR,
+        splines=true,
+        nodesep=0.30,
+        ranksep=0.45
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fontname="Helvetica",
+        fontsize=10,
+        penwidth=2,
+        width=2.4,
+        height=0.6
+    ];
+
+    In       [label="Input", fillcolor="#D8EFFF"];
+    TNet     [label="T-Net", fillcolor="#FFF8D9"];
+    Trans    [label="Apply Transform", fillcolor="#FFF8D9"];
+
+    MLP1     [label="Point MLP\n(3×Linear+LN+ReLU)", fillcolor="#E8D8F6"];
+    Pool     [label="Global MaxPool", fillcolor="#FFF8D9"];
+    Broadcast [label="Broadcast", fillcolor="#FFF8D9"];
+    Concat   [label="Concat", fillcolor="#FFF8D9"];
+
+    MLP2     [label="Head MLP\n(2×Linear+LN+ReLU+Dropout)", fillcolor="#E8D8F6"];
+    FC       [label="Classifier (Linear)", fillcolor="#E8D8F6"];
+    Out      [label="Output", fillcolor="#FFF3E5"];
+
+    In -> TNet -> Trans -> MLP1 -> Pool -> Broadcast -> Concat -> MLP2 -> FC -> Out;
+
+    { rank=same In TNet Trans MLP1 }
+    { rank=same Pool Broadcast Concat MLP2 FC Out }
+}

@@ -1,0 +1,6 @@
+dataset/
+models/
+blender/
+*.pyc
+pyc/
+.DS_Store
